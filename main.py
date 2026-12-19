@@ -3,11 +3,12 @@ from issued_books import issue
 from show_books import show
 from return_books import return_book
 
+
 def library():
     while True:
-        print("\n" + "="*40)
+        print("\n" + "=" * 40)
         print(" LIBRARY MANAGEMENT SYSTEM")
-        print("="*40)
+        print("=" * 40)
         print("1. Add Book")
         print("2. Show Books")
         print("3. Issue Book")
@@ -16,8 +17,8 @@ def library():
 
         try:
             choice = int(input("Enter choice: "))
-        except:
-            print(" Enter valid number")
+        except (ValueError, EOFError):
+            print("Enter a valid menu number.")
             continue
 
         if choice == 1:
@@ -32,6 +33,8 @@ def library():
             print("Thank you!")
             break
         else:
-            print(" Invalid choice")
+            print("Invalid choice.")
 
-library()
+
+if __name__ == "__main__":
+    library()
